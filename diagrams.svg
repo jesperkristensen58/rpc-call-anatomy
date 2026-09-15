@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Episode 5 — One call, three views</title>
+  <desc id="desc">A conceptual production request path, the actual teaching lab path, and nested measurement boundaries. Provider and node internals are not separately timed.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8" fill="#93c5fd"/></marker></defs>
+  <rect width="1600" height="1000" fill="#0a0e1a"/>
+  <g font-family="system-ui,sans-serif" fill="#f8fafc">
+    <text x="65" y="62" font-size="22" fill="#93c5fd">UNDERSTANDING RPC · EPISODE 05</text>
+    <text x="65" y="123" font-size="45" font-weight="700">One call. Three views.</text>
+    <text x="65" y="184" font-size="25" fill="#cbd5e1">1 / THE REAL-WORLD MODEL — explanatory, topology varies by provider</text>
+    <g fill="#16253c" stroke="#475569" stroke-width="2">
+      <rect x="65" y="215" width="280" height="125" rx="10"/><rect x="425" y="215" width="280" height="125" rx="10"/>
+      <rect x="785" y="215" width="280" height="125" rx="10"/><rect x="1145" y="215" width="385" height="125" rx="10"/>
+    </g>
+    <g text-anchor="middle" font-size="27"><text x="205" y="260">Browser / client</text><text x="565" y="260">HTTPS endpoint</text><text x="925" y="260">Gateway / routing</text><text x="1337" y="260">Node → local state</text></g>
+    <g text-anchor="middle" font-size="20" fill="#cbd5e1"><text x="205" y="303">build the JSON envelope</text><text x="565" y="303">DNS · TCP/TLS or QUIC</text><text x="925" y="303">auth · limits · selection</text><text x="1337" y="303">state DB / cache / trie-backed state</text></g>
+    <g stroke="#93c5fd" stroke-width="3" marker-end="url(#arrow)"><path d="M350 278H413"/><path d="M710 278H773"/><path d="M1070 278H1133"/></g>
+    <text x="65" y="382" font-size="23" fill="#cbd5e1">A read uses state the node already has. It does not ask all validators or wait for a new block.</text>
+    <text x="65" y="447" font-size="25" fill="#cbd5e1">2 / OUR LIVE LAB — ordinary teaching code, with an extra local gateway</text>
+    <g fill="#16253c" stroke="#3b82f6" stroke-width="2"><rect x="65" y="477" width="345" height="115" rx="10"/><rect x="605" y="477" width="350" height="115" rx="10"/><rect x="1150" y="477" width="380" height="115" rx="10"/></g>
+    <g text-anchor="middle" font-size="27"><text x="237" y="525">Browser</text><text x="780" y="525">Local teaching gateway</text><text x="1340" y="525">Public Ethereum endpoint</text></g>
+    <g text-anchor="middle" font-size="20" fill="#cbd5e1"><text x="237" y="563">request / headers / body</text><text x="780" y="563">trace ID · timer · injected faults</text><text x="1340" y="563">provider and node details opaque</text></g>
+    <g stroke="#93c5fd" stroke-width="3" marker-end="url(#arrow)"><path d="M416 540H590"/><path d="M961 540H1136"/></g>
+    <g text-anchor="middle" font-size="19" fill="#cbd5e1"><text x="505" y="513">loopback HTTP</text><text x="1050" y="513">HTTPS</text></g>
+    <text x="65" y="634" font-size="23" fill="#fcd34d">OFFLINE FIXTURE mode replaces the upstream with labeled synthetic values; no live chain measurement.</text>
+    <text x="65" y="699" font-size="25" fill="#cbd5e1">3 / MEASUREMENT BOUNDARIES — illustration only, widths are not measured</text>
+    <rect x="65" y="731" width="1465" height="57" rx="6" fill="#254676"/>
+    <text x="90" y="768" font-size="24">Browser observation: request → headers → decoded body → checks / display</text>
+    <rect x="205" y="803" width="1135" height="57" rx="6" fill="#1f3658"/>
+    <text x="230" y="840" font-size="24">Gateway interval contains delay + upstream request + local work</text>
+    <rect x="345" y="875" width="860" height="57" rx="6" fill="#182941"/>
+    <text x="370" y="912" font-size="23">Upstream = connection + network + provider + node + body transfer</text>
+    <text x="65" y="975" font-size="22" fill="#cbd5e1">Nested intervals overlap. Do not add them. First-byte time is not node-execution time.</text>
+  </g>
+</svg>

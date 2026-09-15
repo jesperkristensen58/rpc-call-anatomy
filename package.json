@@ -1,0 +1,13 @@
+{
+  "name": "rpc-call-anatomy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "trace": "node 01-trace-balance.js",
+    "start": "node server.js",
+    "fixture": "node server.js --fixture",
+    "test": "node --test lab.test.js"
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Episode 5 — Follow one RPC call</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background:#0a0e1a; color:#f8fafc; }
+    body { max-width:1120px; margin:0 auto; padding:32px; font-size:18px; line-height:1.5; }
+    header { border-bottom:1px solid #334155; margin-bottom:24px; padding-bottom:16px; }
+    h1 { font-size:38px; margin:8px 0; letter-spacing:-1px; } h2 { font-size:21px; margin-top:0; }
+    .eyebrow, a { color:#93c5fd; } .muted { color:#b6c3d6; } .mode { font-weight:650; color:#fcd34d; }
+    .signature { font-family:monospace; font-size:22px; padding:16px 0; overflow-wrap:anywhere; }
+    .controls { display:flex; flex-wrap:wrap; gap:16px; align-items:end; margin:24px 0; }
+    label { display:grid; gap:6px; font-size:16px; } button, select { font:inherit; padding:10px 14px; border:1px solid #64748b; border-radius:6px; background:#18243b; color:#f8fafc; }
+    button { background:#2563eb; border-color:#60a5fa; font-weight:650; cursor:pointer; } button:disabled { opacity:.5; cursor:wait; }
+    :focus-visible { outline:3px solid #fcd34d; outline-offset:3px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; } section { min-width:0; }
+    pre { font:15px/1.5 ui-monospace,monospace; background:#131d30; padding:18px; white-space:pre-wrap; overflow-wrap:anywhere; border-left:3px solid #3b82f6; }
+    #status { min-height:32px; font-size:22px; font-weight:650; }
+    table { width:100%; border-collapse:collapse; font-size:16px; } th,td { text-align:left; border-bottom:1px solid #334155; padding:10px 6px; } td:last-child { white-space:nowrap; }
+    .note { border-top:1px solid #334155; padding-top:16px; margin-top:28px; font-size:16px; }
+    @media(max-width:760px) { body { padding:20px; } .grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+  <script src="/lab.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">UNDERSTANDING RPC · EPISODE 05</div>
+    <h1>Where did the waiting happen?</h1>
+    <div id="mode" class="mode">Connecting to the teaching gateway…</div>
+    <div class="signature">const balance = await client.getBalance({ address })</div>
+    <div class="muted">Series signature above. This lab uses a small raw fetch helper; no viem dependency.</div>
+  </header>
+  <div class="controls">
+    <button id="pin" disabled>1. Pin a block number</button>
+    <label>Balance-call scenario
+      <select id="scenario">
+        <option value="normal">Normal</option>
+        <option value="delay">INJECT 1,200 ms delay</option>
+        <option value="http-error">INJECT HTTP 429</option>
+        <option value="rpc-error">INJECT RPC error, HTTP 200</option>
+      </select>
+    </label>
+    <label>Client deadline
+      <select id="deadline"><option value="10000">10,000 ms</option><option value="400">400 ms</option></select>
+    </label>
+    <button id="run" disabled>2. Trace the balance call</button>
+  </div>
+  <p id="block" class="muted">Setup request: no block selected yet.</p>
+  <div id="status" role="status" aria-live="polite">Pin a block, predict the result, then run.</div>
+  <div class="grid">
+    <section><h2>Request → response</h2><pre id="request">The outgoing JSON-RPC envelope will appear here.</pre><pre id="response">The HTTP status, trace ID, and response will appear here.</pre></section>
+    <section><h2>Measured boundaries</h2><table><thead><tr><th>Interval</th><th>Duration</th></tr></thead><tbody id="timings"><tr><td colspan="2">Run a request to collect timings.</td></tr></tbody></table><p class="muted">Gateway contains injected delay and upstream time. These rows overlap; do not add them together.</p></section>
+  </div>
+  <div class="note muted">
+    <p><strong>This is a teaching gateway on your computer.</strong> Browser → gateway is loopback HTTP: no external DNS or TLS. In live mode, gateway → Ethereum uses HTTPS. The upstream interval combines network, provider, node, and response work; node execution is not separately measured.</p>
+    <p>The setup request obtains a block number; the balance request explicitly uses it. A block number can refer to different canonical history after a reorg. Pinning a number is not a reorg-proof snapshot.</p>
+    <p>Response-body bytes are decoded JSON bytes, not a network bill. A deadline bounds the client's wait; it does not roll back remote execution. The lab never sends a transaction or retries automatically.</p>
+  </div>
+</body>
+</html>
