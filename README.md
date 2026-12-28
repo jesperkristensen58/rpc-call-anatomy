@@ -5,10 +5,8 @@
 Companion code for **Episode 5** of *Understanding RPC*, a 6-part deep dive into the RPC layer every dApp, wallet, and indexer uses to talk to a blockchain.
 
 ▶️ **Watch the video:** [Why Is Your RPC Call Slow? Find Where the Time Goes (Ep. 5)](https://youtu.be/2jphOlLZnNE)
-🎙️ **Full series:** [@cryptojesperk on YouTube](https://www.youtube.com/@cryptojesperk)
-⬅️ **Previous episode's code:** [eth-rpc-by-hand](https://github.com/jesperkristensen58/eth-rpc-by-hand) (Ep. 4: raw JSON-RPC against mainnet)
 
-🚀 **The future of RPC:** **[direct.dev](https://direct.dev)** — RPC, reimagined. A leap, not a step.
+🎙️ **Full series:** [Understanding RPC playlist](https://www.youtube.com/playlist?list=PL66mrrQHvPpELl18nsUK3pt3Osqu47cZP)
 
 ---
 
@@ -107,6 +105,23 @@ Reload and re-pin. The page shows **OFFLINE FIXTURE — synthetic values**: bloc
 - **`fetch failed` / upstream 502 / deadline:** check your connection. The public endpoint (`ethereum-rpc.publicnode.com`) can throttle. Wait ~30 s, or use `--fixture`.
 - **The 400 ms deadline fails even on Normal:** a live network can exceed that budget. It's a teaching control, not a recommended production setting.
 - **Mode label looks wrong after restarting the server:** reload the page and pin again.
+
+---
+
+## The series
+
+**Understanding RPC** is a 6-episode series: [watch the playlist](https://www.youtube.com/playlist?list=PL66mrrQHvPpELl18nsUK3pt3Osqu47cZP).
+
+| Episode | Video | Code |
+|---|---|---|
+| 1. What RPC is, and where it came from | [Watch](https://youtu.be/ZBOSUE9a5hI) | — |
+| 2. Build your own JSON-RPC server | [Watch](https://youtu.be/_eIXiZ4Ian4) | [build-your-own-rpc](https://github.com/jesperkristensen58/build-your-own-rpc) |
+| 3. JSON-RPC vs gRPC vs REST vs WebSocket | [Watch](https://youtu.be/ylTSxxGgPPk) | [rpc-wire-size](https://github.com/jesperkristensen58/rpc-wire-size) |
+| 4. Talk to Ethereum mainnet by hand | [Watch](https://youtu.be/eKruNL0CofA) | [eth-rpc-by-hand](https://github.com/jesperkristensen58/eth-rpc-by-hand) |
+| **5. Why is your RPC call slow?** | [Watch](https://youtu.be/2jphOlLZnNE) | this repo |
+| 6. Where a whole page's time goes (the finale) | Coming soon | — |
+
+Made by [Jesper Kristensen](https://www.youtube.com/@cryptojesperk), a founder of [Direct](https://direct.dev).
 
 ---
 
