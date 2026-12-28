@@ -94,7 +94,7 @@ Reload and re-pin. The page shows **OFFLINE FIXTURE — synthetic values**: bloc
 ## What's deliberately NOT here
 
 - **No transaction sending** and no keys. Everything is read-only.
-- **No retries, caching, batching, or failover.** Those are later episodes in the series.
+- **No retries, caching, batching, or failover.** Episode 6, the series finale, covers batching and gives a short rule for each of the others.
 - **No provider internals.** The gateway is ordinary teaching code, not a replica of any real RPC provider.
 
 ---
