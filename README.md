@@ -2,7 +2,7 @@
 
 **Where did the waiting go?** Trace one real Ethereum RPC call, read its network timings, then break it on purpose in a local lab: an injected delay, a client deadline, an HTTP 429, and a JSON-RPC error hiding inside an HTTP 200.
 
-Companion code for **Episode 5** of *Understanding RPC*, a 12-part deep dive into the RPC layer every dApp, wallet, and indexer uses to talk to a blockchain.
+Companion code for **Episode 5** of *Understanding RPC*, a 6-part deep dive into the RPC layer every dApp, wallet, and indexer uses to talk to a blockchain.
 
 ▶️ **Watch the video:** [Why Is Your RPC Call Slow? Find Where the Time Goes (Ep. 5)](https://youtu.be/2jphOlLZnNE)
 🎙️ **Full series:** [@cryptojesperk on YouTube](https://www.youtube.com/@cryptojesperk)
